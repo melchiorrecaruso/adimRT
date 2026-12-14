@@ -22,9 +22,10 @@ uses
   ToolKitUnit
   {$IFNDEF TOOLKIT_CLI},
   Interfaces,
+  Common,
   Forms,
   MainFrm,
-  InsertForm, Common
+  InsertForm
   {$ENDIF};
 
 {$IFNDEF TOOLKIT_CLI}

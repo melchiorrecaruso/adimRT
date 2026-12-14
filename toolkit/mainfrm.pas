@@ -14,7 +14,8 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Grids, Buttons,
-  ComCtrls, StdCtrls, SynHighlighterPas, SynEdit, ToolKitUnit;
+  ComCtrls, StdCtrls, Interfaces, SynHighlighterPas, SynEdit, SynGutterBase,
+  ToolKitUnit;
 
 type
   { TMainForm }
