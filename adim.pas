@@ -4567,6 +4567,28 @@ type
   }
   TUnitHelper = record helper for TUnit
   public
+    { Checks the quantity's dimension without converting its value.
+      @raises(EDimensionError If the dimensions differ.)
+      Has no effect with @code(ADIMOFF). }
+    procedure CheckDimension(const AQuantity: TRealQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TComplexQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TRealVectorQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TComplexVectorQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TRealMatrixQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TComplexMatrixQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL2MultivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL2VecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL2BivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL3MultivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL3VecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL3BivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL3TrivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL13MultivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL13VecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL13BivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL13TrivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL13QuadrivecQuantity); overload; inline;
+
     { Returns the singular name of the unit with the given prefix applied.
       Example: @code(GetName([pKilo])) on the metre unit returns @code('kilometre').
       @param(Prefixes The list of SI prefixes to prepend to the unit name.)
@@ -5383,6 +5405,28 @@ type
   }
   TFactoredUnitHelper = record helper for TFactoredUnit
   public
+    { Checks the quantity's dimension without applying the conversion factor.
+      @raises(EDimensionError If the dimensions differ.)
+      Has no effect with @code(ADIMOFF). }
+    procedure CheckDimension(const AQuantity: TRealQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TComplexQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TRealVectorQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TComplexVectorQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TRealMatrixQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TComplexMatrixQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL2MultivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL2VecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL2BivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL3MultivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL3VecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL3BivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL3TrivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL13MultivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL13VecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL13BivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL13TrivecQuantity); overload; inline;
+    procedure CheckDimension(const AQuantity: TCL13QuadrivecQuantity); overload; inline;
+
     { Returns the singular name of the factored unit with the given prefix applied.
       Example: @code(GetName([pMilli])) on the gram unit returns @code('milligram').
       @param(Prefixes The list of SI prefixes to prepend to the unit name.)
@@ -6182,6 +6226,11 @@ type
   }
   TDegreeCelsiusUnitHelper = record helper for TDegreeCelsiusUnit
   public
+    { Checks for a temperature dimension without converting the value.
+      @raises(EDimensionError If the dimensions differ.)
+      Has no effect with @code(ADIMOFF). }
+    procedure CheckDimension(const AQuantity: TRealQuantity); inline;
+
     { Returns the singular name of the unit with the given prefix applied.
       For the Celsius unit this is typically @code('degree Celsius') without prefix.
       @param(Prefixes The list of SI prefixes to prepend to the unit name.)
@@ -6300,6 +6349,11 @@ type
   }
   TDegreeFahrenheitUnitHelper = record helper for TDegreeFahrenheitUnit
   public
+    { Checks for a temperature dimension without converting the value.
+      @raises(EDimensionError If the dimensions differ.)
+      Has no effect with @code(ADIMOFF). }
+    procedure CheckDimension(const AQuantity: TRealQuantity); inline;
+
     { Returns the singular name of the unit with the given prefix applied.
       For the Fahrenheit unit this is typically @code('degree Fahrenheit') without prefix.
       @param(Prefixes The list of SI prefixes to prepend to the unit name.)
@@ -29743,6 +29797,96 @@ end;
 
 // TUnitHelper
 
+procedure TUnitHelper.CheckDimension(const AQuantity: TRealQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TComplexQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TRealVectorQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TComplexVectorQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TRealMatrixQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TComplexMatrixQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL2MultivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL2VecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL2BivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL3MultivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL3VecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL3BivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL3TrivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL13MultivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL13VecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL13BivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL13TrivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TUnitHelper.CheckDimension(const AQuantity: TCL13QuadrivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
 function TUnitHelper.GetName(Prefixes: TPrefixes): string;
 begin
   result := FormatUnitText(FName, Prefixes, FPrefixes, False);
@@ -31600,6 +31744,96 @@ begin
 end;
 
 // TFactoredUnitHelper
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TRealQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TComplexQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TRealVectorQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TComplexVectorQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TRealMatrixQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TComplexMatrixQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL2MultivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL2VecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL2BivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL3MultivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL3VecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL3BivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL3TrivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL13MultivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL13VecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL13BivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL13TrivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
+procedure TFactoredUnitHelper.CheckDimension(const AQuantity: TCL13QuadrivecQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
 
 function TFactoredUnitHelper.GetName(Prefixes: TPrefixes): string;
 begin
@@ -33548,6 +33782,11 @@ end;
 
 // TDegreeCelsiusUnitHelper
 
+procedure TDegreeCelsiusUnitHelper.CheckDimension(const AQuantity: TRealQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
+
 function TDegreeCelsiusUnitHelper.GetName(const Prefixes: TPrefixes): string;
 begin
   result := FormatAffineUnitText(FName, Prefixes, False);
@@ -33713,6 +33952,11 @@ begin
 end;
 
 // TDegreeFahrenheitUnitHelper
+
+procedure TDegreeFahrenheitUnitHelper.CheckDimension(const AQuantity: TRealQuantity);
+begin
+  {$IFNDEF ADIMOFF}Check(FDim, AQuantity.FDim);{$ENDIF}
+end;
 
 function TDegreeFahrenheitUnitHelper.GetName(const Prefixes: TPrefixes): string;
 begin

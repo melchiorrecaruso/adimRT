@@ -400,6 +400,57 @@ begin
     'Complex quantity formatted with prefixes');
 end;
 
+procedure TestCheckDimension;
+const
+  MinuteForTest: TFactoredUnit = (
+    FDim: (FExponents: (0, 0, 60, 0, 0, 0, 0, 0));
+    FSymbol: 'min'; FName: 'minute'; FPluralName: 'minutes';
+    FPrefixes: (); FExponents: (); FFactor: 60);
+  CelsiusForTest: TDegreeCelsiusUnit = (
+    FDim: (FExponents: (0, 0, 0, 0, 60, 0, 0, 0));
+    FSymbol: 'C'; FName: 'Celsius'; FPluralName: 'Celsius';
+    FPrefixes: (); FExponents: ());
+  FahrenheitForTest: TDegreeFahrenheitUnit = (
+    FDim: (FExponents: (0, 0, 0, 0, 60, 0, 0, 0));
+    FSymbol: 'F'; FName: 'Fahrenheit'; FPluralName: 'Fahrenheit';
+    FPrefixes: (); FExponents: ());
+var
+  LTime, LTemperature: TRealQuantity;
+  LClifford: TCL3VecQuantity;
+  I: integer;
+  LRaised: boolean;
+begin
+  LTime := 0 * MinuteForTest;
+  LTemperature := 20 * CelsiusForTest;
+  LClifford := (1*e1 + 2*e3) * BohrRadius;
+  ScalarUnit.CheckDimension(BohrRadius / BohrRadius);
+  ScalarUnit.CheckDimension(LClifford / BohrRadius);
+  MinuteForTest.CheckDimension(LTime);
+  CelsiusForTest.CheckDimension(LTemperature);
+  FahrenheitForTest.CheckDimension(LTemperature);
+
+  for I := 0 to 4 do
+  begin
+    LRaised := False;
+    try
+      case I of
+        0: ScalarUnit.CheckDimension(LTime);
+        1: ScalarUnit.CheckDimension(LClifford);
+        2: MinuteForTest.CheckDimension(BohrRadius);
+        3: CelsiusForTest.CheckDimension(BohrRadius);
+        4: FahrenheitForTest.CheckDimension(BohrRadius);
+      end;
+    except
+      on EDimensionError do LRaised := True;
+    end;
+    {$IFNDEF ADIMOFF}
+    Require(LRaised, 'CheckDimension must reject a mismatched dimension');
+    {$ELSE}
+    Require(not LRaised, 'CheckDimension must not check dimensions with ADIMOFF');
+    {$ENDIF}
+  end;
+end;
+
 {$IFNDEF ADIMOFF}
 procedure TestDimensionChecks;
 var
@@ -441,6 +492,7 @@ begin
   TestLargeMatrixOperations;
   TestRuntimeSizeChecks;
   TestModeAlignment;
+  TestCheckDimension;
   {$IFNDEF ADIMOFF}
   TestDimensionChecks;
   {$ENDIF}
